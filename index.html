@@ -13,7 +13,7 @@
 <div class="dashboard">
     <!-- Sidebar -->
     <aside class="sidebar">
-        <h2 style="margin-top:10px;">FrostAI Systems</h2>
+        <h2 style="margin-top:10px;">SolCool Systems</h2>
         <nav>
             <a href="index.html" class="active">Dashboard</a>
             <a href="savings.html">Cooling Sites</a>
@@ -59,17 +59,17 @@
 
         <!-- Charts -->
         <section class="charts-grid fade-in">
-            <div class="chart-card">
+            <div class ="chart-card" style = "width:600px;height:350px;">
                 <h3>Thermal Load vs Cooling Output</h3>
                 <canvas id="coolingChart"></canvas>
             </div>
 
-            <div class="chart-card">
+            <div style = "width:300px;height:350px;"class="chart-card">
                 <h3>Power Mix (Solar vs Grid)</h3>
                 <canvas id="powerChart"></canvas>
             </div>
 
-            <div class="chart-card">
+            <div class="chart-card" style = "width:520px;height:350px;">
                 <h3>Facility COP Scores</h3>
                 <canvas id="copChart"></canvas>
             </div>
@@ -80,11 +80,11 @@
             <div class="panel">
                 <h3>Top Refrigeration Facilities</h3>
                 <table>
-                    <tr>
-                        <th>Facility</th>
-                        <th>Cooling Demand (kW)</th>
-                        <th>Solar Usage</th>
-                        <th>COP Score</th>
+                    <tr >
+                        <th style = >Facility</th>
+                        <th style = >Demand (kW)</th>
+                        <th style = >Solar Usage</th>
+                        <th >COP Score</th>
                     </tr>
                     <tr>
                         <td>Port Freezer Hub</td>
@@ -107,8 +107,8 @@
                 </table>
             </div>
 
-            <div class="panel">
-                <h3>System Health Indicators</h3>
+            <div class="panel" style = "height:180px;">
+                <h3 style = "margin-bottom:10px;">System Health Indicators</h3>
                 <ul class="status-list">
                     <li><span class="dot green"></span> Solar Inverters — Stable</li>
                     <li><span class="dot yellow"></span> Refrigerant Pressure Drift — Monitoring</li>
