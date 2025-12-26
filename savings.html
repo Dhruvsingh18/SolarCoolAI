@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooling Sites | ArcticAI Cooling</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+   <aside class="sidebar">
+        <h2 style = " margin-top:10px;">FrostAI Systems</h2>
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="savings.html">Cooling Sites</a>
+            <a href="metrics.html">Predictive Alerts</a>
+            <a href="status.html">Energy Reports</a>
+            <a href="maintain.html">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <h2 class="page-title">Cooling Sites Overview</h2>
+
+        <!-- GLOBAL STATUS SUMMARY -->
+        <section class="status-overview">
+            <div class="status-card">
+                <h3>Total Active Systems</h3>
+                <p class="metric-value">4</p>
+            </div>
+            <div class="status-card">
+                <h3>Average Efficiency</h3>
+                <p class="metric-value">78.2%</p>
+            </div>
+            <div class="status-card">
+                <h3>Total Cooling Output</h3>
+                <p class="metric-value">12.4 MW</p>
+            </div>
+        </section>
+
+        <!-- SITE LOOP: Duplicate block for additional sites -->
+        <section class="site-block">
+            <div class="site-header">
+                <h2>Site A — Portland Research Facility</h2>
+                <span class="status-badge status-ok">Optimal</span>
+            </div>
+
+            <!-- SITE METRICS -->
+            <div class="metric-cards-grid">
+                <div class="metric-card-sm"><h4>Cooling Output</h4><p class="metric-value">3.4 MW</p></div>
+                <div class="metric-card-sm"><h4>Coolant Temp</h4><p class="metric-value">-12.2°C</p></div>
+                <div class="metric-card-sm"><h4>Solar Input %</h4><p class="metric-value">41%</p></div>
+            </div>
+
+            <!-- SITE GRAPHS -->
+            <section class="graphs">
+                <div class="graph-box">
+                    <h3>Output Over Time</h3>
+                    <canvas id="siteAOutput"></canvas>
+                </div>
+                <div class="graph-box">
+                    <h3>Efficiency Index</h3>
+                    <canvas id="siteAEff"></canvas>
+                </div>
+                <div class="graph-box graph-full">
+                    <h3>Thermal Loss vs Solar Gain</h3>
+                    <canvas id="siteALossGain"></canvas>
+                </div>
+            </section>
+        </section>
+
+        <!-- SITE B -->
+        <section class="site-block">
+            <div class="site-header">
+                <h2>Site B — Eugene Cooling Hub</h2>
+                <span class="status-badge status-warn">Minor Drop</span>
+            </div>
+
+            <div class="metric-cards-grid">
+                <div class="metric-card-sm"><h4>Cooling Output</h4><p class="metric-value">2.9 MW</p></div>
+                <div class="metric-card-sm"><h4>Coolant Temp</h4><p class="metric-value">-10.8°C</p></div>
+                <div class="metric-card-sm"><h4>Solar Input %</h4><p class="metric-value">35%</p></div>
+            </div>
+
+            <section class="graphs">
+                <div class="graph-box"><h3>Output Over Time</h3><canvas id="siteBOutput"></canvas></div>
+                <div class="graph-box"><h3>Efficiency Index</h3><canvas id="siteBEff"></canvas></div>
+                <div class="graph-box graph-full"><h3>Thermal Loss vs Solar Gain</h3><canvas id="siteBLossGain"></canvas></div>
+            </section>
+        </section>
+    </main>
+
+
+<script>
+/* --- SAMPLE DATA --- */
+const labels = ["10:00","11:00","12:00","13:00","14:00","15:00"];
+const siteAOutput = [2.7,3.0,3.3,3.4,3.5,3.4];
+const siteAEff = [72,75,78,79,80,79];
+const siteALoss = [1.0,1.1,1.0,0.9,1.2,1.1];
+const siteAGain = [1.2,1.4,1.7,2.0,1.9,1.8];
+
+const siteBOutput = [2.2,2.6,2.8,3.0,2.9,2.9];
+const siteBEff = [66,70,72,71,69,70];
+const siteBLoss = [1.3,1.1,1.2,1.3,1.4,1.2];
+const siteBGain = [1.1,1.3,1.4,1.5,1.6,1.6];
+
+function makeChart(id, labels, datasets){
+    new Chart(document.getElementById(id), {
+        type: 'line',
+        data: { labels, datasets },
+        options: { responsive:true, plugins:{ legend:{ display:true }} }
+    });
+}
+
+makeChart("siteAOutput", labels, [{label:"MW", data:siteAOutput, borderWidth:2}]);
+makeChart("siteAEff", labels, [{label:"Efficiency %", data:siteAEff, borderWidth:2}]);
+makeChart("siteALossGain", labels, [
+    {label:"Loss MW", data:siteALoss, borderWidth:2},
+    {label:"Solar Gain MW", data:siteAGain, borderWidth:2, borderDash:[4]},
+]);
+
+makeChart("siteBOutput", labels, [{label:"MW", data:siteBOutput, borderWidth:2}]);
+makeChart("siteBEff", labels, [{label:"Efficiency %", data:siteBEff, borderWidth:2}]);
+makeChart("siteBLossGain", labels, [
+    {label:"Loss MW", data:siteBLoss, borderWidth:2},
+    {label:"Solar Gain MW", data:siteBGain, borderWidth:2, borderDash:[4]},
+]);
+</script>
+
+</body>
+</html>

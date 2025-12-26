@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Refrigeration Intelligence Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 style="margin-top:10px;">FrostAI Systems</h2>
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="savings.html">Cooling Sites</a>
+            <a href="metrics.html">Predictive Alerts</a>
+            <a href="status.html">Energy Reports</a>
+            <a href="maintain.html">Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <header class="header">
+            <h1>AI-Driven Refrigeration Performance</h1>
+            <p style="margin-bottom: 10px; margin-top: 5px;">Live cooling efficiency, thermal demand, and solar-powered cost savings</p>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="cards fade-in">
+            <div class="card">
+                <h3>Avg Cooling COP</h3>
+                <p class="value">4.12</p>
+                <span class="trend up">▲ 5.4%</span>
+            </div>
+
+            <div class="card">
+                <h3>Solar Power Contribution</h3>
+                <p class="value">61%</p>
+                <span class="trend up">▲ 9%</span>
+            </div>
+
+            <div class="card">
+                <h3>System Uptime</h3>
+                <p class="value">99.72%</p>
+                <span class="trend up">▲ 0.4%</span>
+            </div>
+
+            <div class="card">
+                <h3>Energy Cost Reduction</h3>
+                <p class="value">$528,900</p>
+                <span class="trend up">▲ 14%</span>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid fade-in">
+            <div class="chart-card">
+                <h3>Thermal Load vs Cooling Output</h3>
+                <canvas id="coolingChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Power Mix (Solar vs Grid)</h3>
+                <canvas id="powerChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Facility COP Scores</h3>
+                <canvas id="copChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Data Panels -->
+        <section class="panels fade-in">
+            <div class="panel">
+                <h3>Top Refrigeration Facilities</h3>
+                <table>
+                    <tr>
+                        <th>Facility</th>
+                        <th>Cooling Demand (kW)</th>
+                        <th>Solar Usage</th>
+                        <th>COP Score</th>
+                    </tr>
+                    <tr>
+                        <td>Port Freezer Hub</td>
+                        <td>980</td>
+                        <td class="good">78%</td>
+                        <td class="good">4.8</td>
+                    </tr>
+                    <tr>
+                        <td>Metro Storage East</td>
+                        <td>1320</td>
+                        <td class="medium">54%</td>
+                        <td class="medium">3.9</td>
+                    </tr>
+                    <tr>
+                        <td>ColdPort Central</td>
+                        <td>1680</td>
+                        <td class="poor">33%</td>
+                        <td class="poor">3.1</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="panel">
+                <h3>System Health Indicators</h3>
+                <ul class="status-list">
+                    <li><span class="dot green"></span> Solar Inverters — Stable</li>
+                    <li><span class="dot yellow"></span> Refrigerant Pressure Drift — Monitoring</li>
+                    <li><span class="dot red"></span> Backup Generator Runtime — High Usage</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Scripts -->
+<script>
+/* Cooling Output Line Chart */
+new Chart(document.getElementById('coolingChart'), {
+    type: 'line',
+    data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [
+            {
+                label: 'Thermal Load (kW)',
+                data: [960, 920, 1100, 1350, 1420, 1580],
+                borderColor: '#0284c7',
+                backgroundColor: '#0284c733',
+                borderWidth: 3,
+                fill: true
+            },
+            {
+                label: 'Cooling Output (kW)',
+                data: [1000, 980, 1200, 1500, 1540, 1720],
+                borderColor: '#16a34a',
+                backgroundColor: '#16a34a33',
+                borderWidth: 3,
+                fill: true
+            }
+        ]
+    },
+    options: { responsive: true }
+});
+
+/* Solar vs Grid Donut Chart */
+new Chart(document.getElementById('powerChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Solar Power', 'Grid Power'],
+        datasets: [{
+            data: [61, 39],
+            backgroundColor: ['#facc15','#64748b']
+        }]
+    },
+    options: { responsive: true }
+});
+
+/* Facility COP Bar Chart */
+new Chart(document.getElementById('copChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Port Freezer Hub','Metro Storage East','ColdPort Central'],
+        datasets: [{
+            label: 'COP Score',
+            data: [4.8, 3.9, 3.1],
+            backgroundColor: ['#16a34a','#ca8a04','#dc2626']
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 5
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

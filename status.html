@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coolant & Solar Status | ArcticAI Cooling</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <aside class="sidebar">
+        <h2 style = " margin-top:10px;">FrostAI Systems</h2>
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="savings.html">Cooling Sites</a>
+            <a href="metrics.html">Predictive Alerts</a>
+            <a href="status.html">Energy Reports</a>
+            <a href="maintain.html">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <h2 class="page-title">Operational Status</h2>
+
+        <!-- STATUS BADGES -->
+        <section class="status-overview">
+            <div class="status-card">
+                <h3>Coolant System</h3>
+                <span class="status-badge status-ok">OK</span>
+            </div>
+            <div class="status-card">
+                <h3>Solar Array</h3>
+                <span class="status-badge status-warn">MINOR DROP</span>
+            </div>
+            <div class="status-card">
+                <h3>Thermal Loop</h3>
+                <span class="status-badge status-ok">OPTIMAL</span>
+            </div>
+        </section>
+
+
+        <!-- METRIC CARDS -->
+        <section class="metric-cards-grid">
+
+            <div class="metric-card-sm">
+                <h4>Coolant Temperature</h4>
+                <p class="metric-value">-12.4°C</p>
+                <span class="metric-desc">Setpoint: -10°C</span>
+            </div>
+
+            <div class="metric-card-sm">
+                <h4>Coolant Pressure</h4>
+                <p class="metric-value">2.14 bar</p>
+                <span class="metric-desc">Stable</span>
+            </div>
+
+            <div class="metric-card-sm">
+                <h4>Flow Rate</h4>
+                <p class="metric-value">182 L/min</p>
+                <span class="metric-desc">Nominal</span>
+            </div>
+
+            <div class="metric-card-sm">
+                <h4>Solar Voltage</h4>
+                <p class="metric-value">513 V</p>
+                <span class="metric-desc">Peak 540 V</span>
+            </div>
+
+            <div class="metric-card-sm">
+                <h4>Solar Current</h4>
+                <p class="metric-value">63 A</p>
+                <span class="metric-desc">Variable</span>
+            </div>
+
+            <div class="metric-card-sm">
+                <h4>Battery Storage</h4>
+                <p class="metric-value">78%</p>
+                <span class="metric-desc">Net surplus</span>
+            </div>
+
+        </section>
+
+
+        <!-- GRAPHS -->
+        <section class="graphs">
+
+            <div class="graph-box">
+                <h3>Coolant Temperature Stability</h3>
+                <canvas id="coolantTempChart"></canvas>
+            </div>
+
+            <div class="graph-box">
+                <h3>Coolant Efficiency vs Temperature</h3>
+                <canvas id="coolantEffChart"></canvas>
+            </div>
+
+            <div class="graph-box graph-full">
+                <h3>Solar Panel Output Degradation</h3>
+                <canvas id="solarDegradeChart"></canvas>
+            </div>
+
+        </section>
+
+    </main>
+
+
+<script>
+/* --- SAMPLE DATA --- */
+const time = ["10:00","11:00","12:00","13:00","14:00","15:00"];
+const coolantTemp = [-11,-10.5,-10.8,-11.2,-12.1,-12.4];
+const coolantEff = [89,91,90,92,94,95];
+const solarDegrade = [100,99.8,99.4,99.2,98.9,98.7];
+
+function lineChart(id,label,data){
+    new Chart(document.getElementById(id), {
+        type: 'line',
+        data: { labels: time, datasets: [{ label, data, borderWidth: 2, tension: .25 }]},
+        options: { responsive: true, plugins:{ legend:{ display:true }} }
+    });
+}
+
+lineChart("coolantTempChart", "Temp (°C)", coolantTemp);
+lineChart("coolantEffChart", "Efficiency (%)", coolantEff);
+lineChart("solarDegradeChart", "Relative Output (%)", solarDegrade);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | ArcticAI Cooling</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="sidebar">
+        <h2 style = " margin-top:10px;">FrostAI Systems</h2>
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="savings.html">Cooling Sites</a>
+            <a href="metrics.html">Predictive Alerts</a>
+            <a href="status.html">Energy Reports</a>
+            <a href="maintain.html">Settings</a>
+        </nav>
+    </aside>
+
+<main class="content">
+    <h2 class="page-title">System Settings</h2>
+
+    <!-- OPTIMIZATION SETTINGS -->
+    <section class="settings-section">
+        <h3>Optimization Settings</h3>
+        <div class="settings-card">
+            <label>
+                <input type="checkbox" checked>
+                Enable Automated Optimization
+            </label>
+            <label>
+                <input type="checkbox">
+                Alert on Performance Drop
+            </label>
+            <label>
+                Max Cooling Load (%)
+                <input type="number" value="85" min="10" max="100">%
+            </label>
+            <label>
+                Max Solar Contribution (%)
+                <input type="number" value="50" min="0" max="100">%
+            </label>
+        </div>
+    </section>
+
+    <!-- ALERT SETTINGS -->
+    <section class="settings-section">
+        <h3>Alert Settings</h3>
+        <div class="settings-card">
+            <label>
+                <input type="checkbox" checked>
+                Enable Email Alerts
+            </label>
+            <label>
+                <input type="checkbox">
+                Enable SMS Alerts
+            </label>
+            <label>
+                Alert Threshold for Coolant Temp (°C)
+                <input type="number" value="-10" min="-50" max="0">
+            </label>
+            <label>
+                Alert Threshold for Solar Input (%)
+                <input type="number" value="30" min="0" max="100">
+            </label>
+        </div>
+    </section>
+
+    <!-- SOLAR PANEL SETTINGS -->
+    <section class="settings-section">
+        <h3>Solar Panel Settings</h3>
+        <div class="settings-card">
+            <label>
+                Maximum Voltage (V)
+                <input type="number" value="540" min="100" max="600">
+            </label>
+            <label>
+                Maximum Current (A)
+                <input type="number" value="65" min="10" max="100">
+            </label>
+            <label>
+                Auto Clean Solar Panels
+                <input type="checkbox" checked>
+            </label>
+        </div>
+    </section>
+
+    <!-- COOLANT SYSTEM SETTINGS -->
+    <section class="settings-section">
+        <h3>Coolant System Settings</h3>
+        <div class="settings-card">
+            <label>
+                Target Temperature (°C)
+                <input type="number" value="-12" min="-50" max="0">
+            </label>
+            <label>
+                Max Pressure (bar)
+                <input type="number" value="2.5" min="0.5" max="5">
+            </label>
+            <label>
+                Enable Coolant Flow Monitoring
+                <input type="checkbox" checked>
+            </label>
+        </div>
+    </section>
+
+    <div class="form-actions">
+        <button>Save Settings</button>
+        <button class="secondary">Reset to Defaults</button>
+    </div>
+
+</main>
+</body>
+</html>
